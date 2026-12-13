@@ -2,6 +2,7 @@ import os
 from dotenv import load_dotenv
 import json
 from datetime import datetime
+import time
 
 load_dotenv()
 
@@ -27,5 +28,10 @@ async def on_quote(quote):
 stream.subscribe_quotes(on_quote, *tickers)
 
 if __name__ == "__main__":
-    stream.run()
+    while True:
+        try:
+            stream.run()
+        except Exception as e:
+            print(f"Connection lost: {e}")
+            time.sleep(5)
 
