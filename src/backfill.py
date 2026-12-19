@@ -9,10 +9,8 @@ raw_dir = Path(__file__).resolve().parent.parent / "data" / "raw"
 raw_dir.mkdir(parents=True, exist_ok=True)
 bars_path = raw_dir / f"bars_{ticker}.jsonl"
 
-def full_pull():
-    bars = yf.download(ticker, period="5d", interval="1h")
+def write_bars(bars):
     bars.columns = bars.columns.get_level_values(0)
-
     with open(bars_path, "a") as f:
         for timestamp, row in bars.iterrows():
             record = {
@@ -26,11 +24,18 @@ def full_pull():
             }
             f.write(json.dumps(record) + "\n")
 
+def full_pull():
+    bars = yf.download(ticker, period="5d", interval="1h")
+    write_bars(bars)
+
+def fetch_window(start, end):
+    bars = yf.download(ticker, start=start, end=end, interval="1h")
+    write_bars(bars)
 
 if bars_path.exists():
     print("file exists, checking gaps")
     gaps = find_gaps()
     for timestamp, previous_ts, gap in gaps:
-        print(previous_ts, timestamp)
+        fetch_window(previous_ts, timestamp)
 else:
     full_pull()
