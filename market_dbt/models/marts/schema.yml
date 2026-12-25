@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: quotes_enriched
+    columns:
+      - name: symbol
+        tests:
+          - not_null
+      - name: mid_price
+        tests:
+          - not_null
