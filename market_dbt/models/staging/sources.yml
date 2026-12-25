@@ -6,3 +6,7 @@ sources:
     tables:
       - name: bars
       - name: quotes
+        loaded_at_field: timestamp
+        freshness:
+          warn_after: { count: 1, period: day }
+          error_after: { count: 3, period: day }
