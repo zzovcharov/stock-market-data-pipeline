@@ -2,6 +2,7 @@ version: 2
 
 models:
   - name: quotes_enriched
+    description: "One row per quote with spread and mid price added built from staging quotes view"
     columns:
       - name: symbol
         tests:
@@ -11,6 +12,7 @@ models:
           - not_null
 
   - name: daily_bars
+    description: " 1 row per ticker per day with the day's highest price, lowest price and total volume, built from the hourly bars "
     columns:
       - name: symbol
         tests:
