@@ -9,3 +9,12 @@ models:
       - name: mid_price
         tests:
           - not_null
+
+  - name: daily_bars
+    columns:
+      - name: symbol
+        tests:
+          - not_null
+      - name: trade_date
+        tests:
+          - not_null
