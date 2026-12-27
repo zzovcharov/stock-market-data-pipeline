@@ -1,3 +1,5 @@
 yfinance
 duckdb==2.0.1
 dbt-duckdb
+alpaca-py
+python-dotenv
