@@ -1,8 +1,14 @@
+import pendulum
 from airflow.sdk import dag
 from airflow.providers.standard.operators.bash import BashOperator
 
 
-@dag(start_date=None, schedule=None, catchup=False)
+@dag(
+    start_date=pendulum.datetime(2026, 12, 1, tz="UTC"),
+    schedule="0 22 * * 1-5",
+    catchup=False,
+    default_args={"retries": 2, "retry_delay": pendulum.duration(minutes=5)},
+)
 def market_pipeline():
     load_bars = BashOperator(
         task_id="load_bars",
