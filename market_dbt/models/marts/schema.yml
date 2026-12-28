@@ -5,9 +5,11 @@ models:
     description: "One row per quote with spread and mid price added built from staging quotes view"
     columns:
       - name: symbol
+        description: Ticker symbol, for example AAPL.
         tests:
           - not_null
       - name: mid_price
+        description: Average of bid and ask price.
         tests:
           - not_null
 
@@ -15,8 +17,10 @@ models:
     description: " 1 row per ticker per day with the day's highest price, lowest price and total volume, built from the hourly bars "
     columns:
       - name: symbol
+        description: Ticker symbol
         tests:
           - not_null
       - name: trade_date
+        description: Calendar date of the trading day.
         tests:
           - not_null
