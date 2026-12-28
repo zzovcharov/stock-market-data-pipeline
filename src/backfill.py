@@ -1,4 +1,6 @@
+import duckdb
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 import yfinance as yf
 from src.gaps import find_gaps
@@ -37,5 +39,8 @@ if bars_path.exists():
     gaps = find_gaps()
     for timestamp, previous_ts, gap in gaps:
         fetch_window(previous_ts, timestamp)
+    latest = duckdb.connect().execute(f"SELECT max(timestamp) FROM read_json_auto('{bars_path}')").fetchone()[0]
+    fetch_window(latest, datetime.now(timezone.utc))
+
 else:
     full_pull()
