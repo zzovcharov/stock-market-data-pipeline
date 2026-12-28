@@ -1,0 +1,7 @@
+market_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: /opt/airflow/project/data/warehouse.duckdb
+      threads: 1

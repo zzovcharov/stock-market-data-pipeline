@@ -6,7 +6,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 con = duckdb.connect(str(root / "data" / "warehouse.duckdb"))
 
-quotes_path = root / "data" / "raw" / "quotes_2026-12-16.jsonl"
+quotes_path = root / "data" / "raw" / "quotes_*.jsonl"
 
 con.execute(
     f"""

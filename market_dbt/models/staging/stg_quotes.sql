@@ -1,5 +1,5 @@
 SELECT symbol,
        bid_price,
        ask_price,
-       timestamp
+       CAST(timestamp AS TIMESTAMPTZ) AS timestamp
 FROM {{ source('raw', 'quotes') }}
