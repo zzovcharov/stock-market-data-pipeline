@@ -206,6 +206,17 @@ services:
       <<: *airflow-common-depends-on
       airflow-init:
         condition: service_completed_successfully
+  api:
+    image: ${AIRFLOW_IMAGE_NAME:-market-airflow:1.0}
+    user: "${AIRFLOW_UID:-50000}:0"
+    working_dir: /opt/airflow/project
+    volumes:
+      - ../src:/opt/airflow/project/src
+      - ../data:/opt/airflow/project/data
+    command: python -m uvicorn src.api:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
 
   ingest:
     image: ${AIRFLOW_IMAGE_NAME:-market-airflow:1.0}
