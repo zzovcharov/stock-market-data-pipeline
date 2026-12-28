@@ -28,3 +28,19 @@ def daily_bars(symbol: str, limit: int = 5):
          "day_low": r[3], "day_volume": r[4]}
         for r in rows
     ]
+
+@app.get("/quotes/{symbol}/hourly")
+def hourly_quotes(symbol: str, limit: int = 24):
+    con = duckdb.connect(str(DB_PATH), read_only=True)
+    rows = con.execute(
+        "SELECT symbol, hour, avg_spread, avg_mid_price, quote_count "
+        "FROM hourly_quotes WHERE symbol = ? "
+        "ORDER BY hour DESC LIMIT ?",
+        [symbol.upper(), limit],
+    ).fetchall()
+    con.close()
+    return [
+        {"symbol": r[0], "hour": str(r[1]), "avg_spread": round(r[2], 4),
+         "avg_mid_price": round(r[3], 2), "quote_count": r[4]}
+        for r in rows
+    ]
