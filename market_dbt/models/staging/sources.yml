@@ -5,6 +5,10 @@ sources:
     schema: main
     tables:
       - name: bars
+        loaded_at_field: timestamp
+        freshness:
+          warn_after: { count: 3, period: day }
+          error_after: { count: 4, period: day }
       - name: quotes
         loaded_at_field: timestamp
         freshness:
