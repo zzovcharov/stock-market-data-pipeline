@@ -1,0 +1,30 @@
+from pathlib import Path
+
+import duckdb
+from fastapi import FastAPI
+
+app = FastAPI(title="Market data API")
+
+DB_PATH = Path(__file__).resolve().parent.parent / "data" / "warehouse.duckdb"
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+
+@app.get("/bars/{symbol}")
+def daily_bars(symbol: str, limit: int = 5):
+    con = duckdb.connect(str(DB_PATH), read_only=True)
+    rows = con.execute(
+        "SELECT symbol, trade_date, day_high, day_low, day_volume "
+        "FROM daily_bars WHERE symbol = ? "
+        "ORDER BY trade_date DESC LIMIT ?",
+        [symbol.upper(), limit],
+    ).fetchall()
+    con.close()
+    return [
+        {"symbol": r[0], "trade_date": str(r[1]), "day_high": r[2],
+         "day_low": r[3], "day_volume": r[4]}
+        for r in rows
+    ]
