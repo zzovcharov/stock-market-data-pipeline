@@ -214,7 +214,6 @@ The folder is `DAGs` in git, but the compose file mounted `dags`. Windows treats
 ## Roadmap
 
 - Resolve the GitHub account issue so CI runs, then add linting
-- Move the Raspberry Pi system from the SD card to NVMe storage
 - Move the stream setup in `ingest.py` behind a function, and share the ticker list through one dbt variable
 - Add a quote-silence check during market hours
 - Archive old raw files as Parquet
