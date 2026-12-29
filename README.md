@@ -48,7 +48,7 @@ Each step only starts if the previous one succeeded. Tasks retry twice, five min
 | Marts | `quotes_enriched` (spread, mid price), `hourly_quotes`, `daily_bars` |
 | Serving | FastAPI reads the marts in read-only mode |
 
-![dbt lineage graph](docs/lineage.png)
+![dbt lineage graph](Docs/lineage.png)
 
 ---
 
