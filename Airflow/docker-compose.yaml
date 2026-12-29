@@ -226,7 +226,8 @@ services:
     volumes:
       - ../src:/opt/airflow/project/src
       - ../data:/opt/airflow/project/data
-    command: python /opt/airflow/project/src/ingest.py
+    working_dir: /opt/airflow/project
+    command: python -m src.ingest
     restart: unless-stopped
 
   airflow-init:

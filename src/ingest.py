@@ -4,6 +4,7 @@ import json
 from datetime import datetime
 import time
 from pathlib import Path
+from src.config import SYMBOLS
 
 raw_dir = Path(__file__).resolve().parent.parent / "data" / "raw"
 raw_dir.mkdir(parents=True, exist_ok=True)
@@ -16,7 +17,7 @@ api_secret = os.getenv("ALPACA_SECRET_KEY")
 from alpaca.data.live import StockDataStream
 stream = StockDataStream(api_key, api_secret)
 
-tickers = ['AAPL', 'MSFT']
+tickers = SYMBOLS
 
 async def on_quote(quote):
     path = raw_dir / f"quotes_{datetime.now().date()}.jsonl"
