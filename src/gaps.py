@@ -2,16 +2,15 @@ import duckdb
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
-con = duckdb.connect()
 
 
-
-def find_gaps():
-    gaps = con.sql(
+def find_gaps(bars_path):
+    con = duckdb.connect()
+    return con.execute(
         f"""
         WITH bars AS (
             SELECT DISTINCT timestamp
-            FROM read_json_auto('{root / "data" / "raw" / "bars_AAPL.jsonl"}')
+            FROM read_json_auto('{bars_path.as_posix()}')
         ),
         diffs AS (
             SELECT timestamp,
@@ -24,9 +23,12 @@ def find_gaps():
         ORDER BY timestamp
         """
     ).fetchall()
-    return gaps
+
 
 if __name__ == "__main__":
-    for row in find_gaps():
-        print(row)
+    from src.config import SYMBOLS
 
+    for symbol in SYMBOLS:
+        path = root / "data" / "raw" / f"bars_{symbol}.jsonl"
+        if path.exists():
+            print(symbol, find_gaps(path))
