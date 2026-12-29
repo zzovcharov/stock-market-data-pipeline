@@ -44,3 +44,11 @@ def hourly_quotes(symbol: str, limit: int = 24):
          "avg_mid_price": round(r[3], 2), "quote_count": r[4]}
         for r in rows
     ]
+
+@app.get("/symbols")
+def symbols():
+    con = duckdb.connect(str(DB_PATH), read_only=True)
+    quotes = con.execute("SELECT DISTINCT symbol FROM hourly_quotes ORDER BY 1").fetchall()
+    bars = con.execute("SELECT DISTINCT symbol FROM daily_bars ORDER BY 1").fetchall()
+    con.close()
+    return {"quotes": [r[0] for r in quotes], "bars": [r[0] for r in bars]}
